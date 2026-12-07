@@ -158,6 +158,8 @@
       .intro-txt .sub{font-family:var(--serif);font-style:italic;font-weight:500;font-size:23px;color:var(--ink);margin:14px 0 20px;text-align:center}
       .intro-txt p{color:var(--ink);margin:0 0 14px;text-align:justify;font-size:16.5px}
       .intro-txt .btn{margin-top:14px}
+      .intro-actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:14px}
+      .intro-actions .btn{margin-top:0}
 
       /* ---------- Tira que se desplaza (ocupa el lugar del carrusel
          de marcas de la referencia, con los servicios de Mímate) ---------- */
@@ -384,7 +386,10 @@
             <p class="sub">Especialistas en color, balayage y mechas</p>
             <p>En Mímate somos especialistas en color. Creamos balayage, mechas y color totalmente personalizados, estudiando tu cabello, tus facciones y tu tono para conseguir un resultado que realmente te favorezca.</p>
             <p>Un buen color puede cambiar por completo cómo se ve tu cabello y cómo te ves tú. Mira nuestros trabajos y descubre por qué tantas clientas confían su cabello en nosotras.</p>
-            <a class="btn" href="#reservar">Reservar ahora</a>
+            <div class="intro-actions">
+              <a class="btn" href="#reservar">Reservar ahora</a>
+              <a class="btn btn-outline" href="#peluqueria">Nuestros servicios</a>
+            </div>
           </div>
         </div>
       </section>
@@ -444,7 +449,7 @@
               <div class="este-item"><h3>Manicura y esmaltado</h3><p>Amplia carta de colores en el salón, con mesa de uñas y lámpara de arco.</p></div>
               <div class="este-item"><h3>Pedicura</h3><p>En sillones reclinables con bañera, para salir con los pies nuevos.</p></div>
               <div class="este-item"><h3>Tratamientos en cabina</h3><p>Cabina privada con camilla para tus sesiones de cuidado facial y corporal.</p></div>
-              <p class="foot-note">Los precios de estética se confirman al reservar, según el servicio. Escríbenos por WhatsApp, cuéntanos qué te apetece y te confirmamos precio y cita.</p>
+              <div id="esteList" style="margin-top:8px"></div>
               <a class="btn btn-gold" href="#reservar">Reservar estética</a>
             </div>
           </div>
@@ -516,7 +521,7 @@
           <div>
             <span class="fbrand">Mímate</span>
             <p style="margin-top:12px">Mímate by Ureñas<br />Peluquería y Estética<br />C/ Maestra Carmen Benages 2<br />Benetússer, Valencia</p>
-            <p>WhatsApp (citas): <a href="https://wa.me/34603605099" target="_blank" rel="noopener">603 605 099</a> / <a href="https://wa.me/34643126155" target="_blank" rel="noopener">643 126 155</a><br />Sin teléfono fijo: las citas son solo por WhatsApp.</p>
+            <p>WhatsApp (citas): <a href="https://wa.me/34603605099" target="_blank" rel="noopener">603 605 099</a> / <a href="https://wa.me/34643126155" target="_blank" rel="noopener">643 126 155</a><br />Teléfono del salón: <a href="tel:+34960494011">960 494 011</a></p>
             <p><a href="https://www.google.com/maps/search/?api=1&amp;query=M%C3%ADmate+Peluquer%C3%ADa+y+Est%C3%A9tica+Calle+Maestra+Carmen+Benages+2+Benet%C3%BAsser" target="_blank" rel="noopener">Cómo llegar con Google Maps →</a></p>
           </div>
           <div>
@@ -634,7 +639,8 @@
          No hay sistema de reservas: la lista es solo informativa.
          Cada botón «Reservar →» baja a la sección de reserva, donde
          solo aparecen los dos números de WhatsApp del salón
-         (603 605 099 y 643 126 155; no hay teléfono fijo). */
+         (603 605 099 y 643 126 155; las citas son solo por WhatsApp,
+         el fijo 960 494 011 es solo para llamar al salón). */
       var PELU_SERVICES = [
         { name: "Secado", price: "desde 15 €", mins: 30 },
         { name: "Corte", price: "desde 15 €", mins: 30 },
@@ -660,6 +666,36 @@
           document.getElementById("reservar").scrollIntoView({ behavior: "smooth" });
         });
         svcList.appendChild(row);
+      });
+
+      /* ===== Precios de estética =====
+         Lista de la libreta de la esteticista: precios exactos,
+         sin duraciones porque no las han dado. */
+      var ESTE_SERVICES = [
+        { name: "Manicura semipermanente", price: "15 €" },
+        { name: "Semipermanente con refuerzo", price: "18 €" },
+        { name: "Pedicura normal", price: "15 €" },
+        { name: "Pedicura completa", price: "25 €" },
+        { name: "Limpieza facial", price: "30 €" },
+        { name: "Lifting de pestañas", price: "25 €" },
+        { name: "Laminado de cejas", price: "25 €" },
+        { name: "Depilación facial", price: "4 €" },
+        { name: "Depilación corporal", price: "desde 10 €" },
+        { name: "Masaje corporal relajante", price: "30 €" }
+      ];
+      var esteList = document.getElementById("esteList");
+      ESTE_SERVICES.forEach(function (s) {
+        var row = document.createElement("div");
+        row.className = "svc";
+        row.innerHTML = '<div class="svc-main"><h3></h3></div><span class="svc-leader" aria-hidden="true"></span>' +
+          '<div class="svc-price"></div>' +
+          '<button type="button" class="mini">Reservar →</button>';
+        row.querySelector("h3").textContent = s.name;
+        row.querySelector(".svc-price").textContent = s.price;
+        row.querySelector(".mini").addEventListener("click", function () {
+          document.getElementById("reservar").scrollIntoView({ behavior: "smooth" });
+        });
+        esteList.appendChild(row);
       });
 
       /* ===== Botón flotante de WhatsApp: muestra los dos números ===== */
